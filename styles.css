@@ -1,0 +1,79 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display : flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  background-color: orange;
+  color: white;
+  text-align: center;
+  padding: 20px 0px;
+}
+
+main {
+  padding: 20px;
+  flex: 1; /* flex is short for flex-grow and flex-shrink so it cant adjust it size in both directions*/
+  display: flex;
+  flex-direction: column;
+}
+
+.m-contain {
+  /* make this element fill the main content area while respecting main's padding/border */
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0; /* allow flex child to shrink properly */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  height: fit-content;
+}
+
+.card {
+  width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px grey;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 30px;
+}
+
+.card-content p {
+  color: #555;
+  margin-top: 10px;
+}
+
+footer {
+  background-color: #ff6347;
+  text-align: center;
+  padding: 20px 0px;
+  color: white;
+}
